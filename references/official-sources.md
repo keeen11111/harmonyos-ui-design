@@ -28,6 +28,7 @@ Last checked: 2026-07-31. Prefer the current page content over summaries in this
 ## Implementation and quality
 
 - System material API: https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-uimaterial
+- Immersive Light development guide: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense
 - Immersive window: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/immersive-window-feature
 - Immersive Light FAQ: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-immersive-light-sense-faq
 - Immersive Light sample: https://gitcode.com/HarmonyOS_Samples/Spatialization

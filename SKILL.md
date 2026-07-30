@@ -1,6 +1,6 @@
 ---
 name: harmonyos-ui-design
-description: Design, redesign, review, or implement polished native HarmonyOS App interfaces inside DevEco Studio projects using ArkUI and native Huawei visual language, immersive full-bleed layouts, Immersive Light system materials, adaptive multi-device behavior, app navigation, lifecycle states, and production-ready interaction states. Use for HarmonyOS App UI/UX, DevEco Studio projects, .ets pages or components, resources, screenshot-to-App work, UI aesthetic review, native-app styling, glass/frosted material, immersive windows, phone/foldable/tablet adaptation, and requests to make an existing HarmonyOS App more refined or beautiful. Do not use it for generic web UI unless the user explicitly asks for a HarmonyOS-style web mockup.
+description: Design, redesign, review, or implement polished native HarmonyOS App interfaces inside DevEco Studio projects using ArkUI and native Huawei visual language, Immersive Light/floating light system material, adaptive page switching, immersive full-bleed layouts, multi-device behavior, app navigation, lifecycle states, and production-ready interaction states. Use for HarmonyOS App UI/UX, DevEco Studio projects, .ets pages or components, resources, screenshot-to-App work, UI aesthetic review, native-app styling, floating light, glass/frosted material, systemMaterial, uiMaterial.ImmersiveMaterial, immersive windows, phone/foldable/tablet adaptation, breakpoint switching, and requests to make an existing HarmonyOS App more refined or beautiful. Do not use it for generic web UI unless the user explicitly asks for a HarmonyOS-style web mockup.
 ---
 
 # HarmonyOS UI Design
@@ -23,9 +23,11 @@ Design native HarmonyOS Apps that feel native, calm, spatial, and content-led. T
 4. If the user asks for a style direction or examples, select one primary style case and at most one secondary style case before choosing colors or materials.
 5. Read only the references required for the task:
    - Read [immersive-light.md](references/immersive-light.md) for glass, translucency, full-bleed content, floating controls, sheets, dialogs, media, map, weather, or gallery work.
+   - Read [floating-light-kit.md](references/floating-light-kit.md) when implementing Immersive Light, floating light, `systemMaterial`, `uiMaterial.ImmersiveMaterial`, translucent navigation, floating tool palettes, or material-backed sheets/dialogs.
    - Read [native-app-patterns.md](references/native-app-patterns.md) when choosing visual hierarchy or benchmarking Huawei system and first-party apps.
    - Read [style-cases.md](references/style-cases.md) when the user wants to choose a visual style, compare examples, or reference different App categories.
    - Read [foundations-and-review.md](references/foundations-and-review.md) for every new page, redesign, or UI review.
+   - Read [adaptive-switching.md](references/adaptive-switching.md) when phone, foldable, tablet, landscape, split-screen, freeform window, bottom-tab-to-side-nav, stack-to-list-detail, or breakpoint switching is in scope.
    - Read [mainstream-benchmarking.md](references/mainstream-benchmarking.md) when comparing popular apps or extending the reference corpus.
    - Read [official-sources.md](references/official-sources.md) when citations, source freshness, screenshots, or implementation documentation are needed.
    - Read [devEco-ui-optimization.md](references/devEco-ui-optimization.md) when implementing or reviewing UI inside a DevEco Studio project, especially for responsive layout, safe areas, material pitfalls, dark mode, animation, rendering performance, or ArkUI Inspector verification.
@@ -59,6 +61,7 @@ Do not make a dense utility page fully transparent merely to satisfy a request f
 ### 4. Apply immersive material deliberately
 
 - Prefer HarmonyOS system material and its user-adjustable intensity behavior over hand-tuned translucent fills.
+- For implementation, use `uiMaterial.ImmersiveMaterial` and `systemMaterial` when the target SDK supports them; otherwise state the fallback surface and SDK limitation.
 - Map material thickness to position and content complexity using [immersive-light.md](references/immersive-light.md).
 - Keep background content visible enough to preserve context but quiet enough to maintain foreground contrast.
 - Use dynamic color or atmospheric backgrounds only when they communicate the content state.
@@ -67,6 +70,7 @@ Do not make a dense utility page fully transparent merely to satisfy a request f
 ### 5. Specify complete App behavior
 
 Include launch, restore, loading, empty, error, offline, permission request/denial, disabled, selected, pressed, focused, keyboard, long-content, and interrupted/background-return states as applicable. Define scroll behavior for collapsing headers, floating controls, and material transitions. Specify phone, foldable, tablet, landscape, dark-mode, font-scale, and accessibility behavior when they affect the layout.
+Define explicit page-switching rules when adaptation is in scope: bottom tabs to side tabs/navigation, stack to list-detail, single-column to two-column dashboard, floating toolbar to side tool rail, or immersive chrome changes by breakpoint.
 
 ### 6. Implement with ArkUI when requested
 
@@ -102,10 +106,11 @@ For a native HarmonyOS App request, provide:
 2. Screen/page anatomy and hierarchy.
 3. Component and state inventory, including system back, loading, error, permission, and background-return behavior when relevant.
 4. Material map with explicit surfaces and thickness choices.
-5. Color, typography, spacing, radius, icon, and motion decisions.
-6. Phone, foldable, tablet, landscape, dark mode, and font-scale behavior as applicable.
-7. ArkUI implementation notes or `.ets` code when requested, including SDK assumptions and project integration points.
-8. Verification findings, tested interaction path, and remaining assumptions.
+5. Floating light implementation notes: `ImmersiveStyle`, `systemMaterial` placement, background transparency, fallback, and verification risks when material is requested.
+6. Color, typography, spacing, radius, icon, and motion decisions.
+7. Phone, foldable, tablet, landscape, dark mode, font-scale behavior, and breakpoint/page-switching rules as applicable.
+8. ArkUI implementation notes or `.ets` code when requested, including SDK assumptions and project integration points.
+9. Verification findings, tested interaction path, and remaining assumptions.
 
 ## Guardrails
 
