@@ -20,9 +20,11 @@ Design native HarmonyOS Apps that feel native, calm, spatial, and content-led. T
 1. Identify the App context: new App or existing App, entry page, target device, target SDK, navigation model, and whether the user wants a design specification or working ArkUI implementation.
 2. Identify the page archetype: media, weather, map, gallery, dashboard, list/detail, form, settings, editor, commerce, or conversation.
 3. Identify the requested output: App information architecture, visual direction, wireframe/specification, ArkUI implementation, screenshot reconstruction, redesign, or review.
-4. Read only the references required for the task:
+4. If the user asks for a style direction or examples, select one primary style case and at most one secondary style case before choosing colors or materials.
+5. Read only the references required for the task:
    - Read [immersive-light.md](references/immersive-light.md) for glass, translucency, full-bleed content, floating controls, sheets, dialogs, media, map, weather, or gallery work.
    - Read [native-app-patterns.md](references/native-app-patterns.md) when choosing visual hierarchy or benchmarking Huawei system and first-party apps.
+   - Read [style-cases.md](references/style-cases.md) when the user wants to choose a visual style, compare examples, or reference different App categories.
    - Read [foundations-and-review.md](references/foundations-and-review.md) for every new page, redesign, or UI review.
    - Read [mainstream-benchmarking.md](references/mainstream-benchmarking.md) when comparing popular apps or extending the reference corpus.
    - Read [official-sources.md](references/official-sources.md) when citations, source freshness, screenshots, or implementation documentation are needed.
