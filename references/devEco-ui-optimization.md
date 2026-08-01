@@ -2,6 +2,8 @@
 
 Use this reference when the task is to improve a real HarmonyOS App inside DevEco Studio. These rules are distilled from Huawei HarmonyOS design guidance and ArkUI developer documentation. Confirm API availability against the project's target SDK before writing code.
 
+For broader visual optimization, rough-to-polished redesign, or flagship-quality UI work, also read [ui-optimization-playbook.md](ui-optimization-playbook.md).
+
 ## 1. Establish the native baseline
 
 - Start with the system controls for tab navigation, title bars, dialogs, menus, selection, and common feedback. Customize only where product identity or task requirements justify it.
@@ -58,6 +60,7 @@ Use this reference when the task is to improve a real HarmonyOS App inside DevEc
 - For ordinary body text, keep strong contrast. Huawei's dark-mode guidance recommends a higher minimum for primary text on dark surfaces than for large or secondary text. Verify the actual foreground/background pair rather than trusting a color name.
 - Keep active, warning, error, success, and informational colors semantically stable in light and dark modes. Do not use color alone to communicate status.
 - Design dark mode as a separate hierarchy. Preserve relationships between layers and semantic colors, but adjust luminance and contrast for dark environments rather than inverting every color.
+- For complete dark-mode design or review, load [dark-mode-adaptation.md](dark-mode-adaptation.md) and verify icons, charts, maps, media, system bars, sheets, dialogs, and keyboard states in both themes.
 
 ## 6. Make motion explain the App
 

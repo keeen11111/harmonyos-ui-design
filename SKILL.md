@@ -1,9 +1,9 @@
 ---
-name: harmonyos-ui-design
-description: Design, redesign, review, or implement polished native HarmonyOS App interfaces inside DevEco Studio projects using ArkUI and native Huawei visual language, Immersive Light/floating light system material, adaptive page switching, immersive full-bleed layouts, multi-device behavior, app navigation, lifecycle states, and production-ready interaction states. Use for HarmonyOS App UI/UX, DevEco Studio projects, .ets pages or components, resources, screenshot-to-App work, UI aesthetic review, native-app styling, floating light, glass/frosted material, systemMaterial, uiMaterial.ImmersiveMaterial, immersive windows, phone/foldable/tablet adaptation, breakpoint switching, and requests to make an existing HarmonyOS App more refined or beautiful. Do not use it for generic web UI unless the user explicitly asks for a HarmonyOS-style web mockup.
+name: harmonyos-ui-best
+description: Master-level design, redesign, review, or implementation of polished native HarmonyOS App interfaces inside DevEco Studio projects using ArkUI and Huawei visual language. Use for HarmonyOS App UI/UX, .ets pages/components, resources, screenshot-to-App work, UI aesthetic review, native-app styling, Immersive Light/floating light, systemMaterial, uiMaterial.ImmersiveMaterial, adaptive page switching, multi-device behavior, automatic icon matching from HarmonyOS Symbol or Huawei official icon sources, dark-mode adaptation, App-level UI optimization, lifecycle states, and requests to make an existing HarmonyOS App more refined, native, premium, or beautiful. Do not use it for generic web UI unless the user explicitly asks for a HarmonyOS-style web mockup.
 ---
 
-# HarmonyOS UI Design
+# HarmonyOS UI Best
 
 Design native HarmonyOS Apps that feel native, calm, spatial, and content-led. The deliverable must fit an actual HarmonyOS project: page structure, navigation, state behavior, ArkUI component choices, safe-area handling, and device adaptation matter as much as visual polish. Treat glass as a system material for separating interactive layers from content, not as decoration applied to every container.
 
@@ -25,9 +25,15 @@ Design native HarmonyOS Apps that feel native, calm, spatial, and content-led. T
    - Read [immersive-light.md](references/immersive-light.md) for glass, translucency, full-bleed content, floating controls, sheets, dialogs, media, map, weather, or gallery work.
    - Read [floating-light-kit.md](references/floating-light-kit.md) when implementing Immersive Light, floating light, `systemMaterial`, `uiMaterial.ImmersiveMaterial`, translucent navigation, floating tool palettes, or material-backed sheets/dialogs.
    - Read [native-app-patterns.md](references/native-app-patterns.md) when choosing visual hierarchy or benchmarking Huawei system and first-party apps.
+   - Read [first-party-tablet-patterns.md](references/first-party-tablet-patterns.md) when the user provides Huawei/HarmonyOS screenshots, asks to learn from built-in apps, or needs a tablet/wide-window home, dashboard, media, map, commerce, notes, health, or utility layout.
    - Read [style-cases.md](references/style-cases.md) when the user wants to choose a visual style, compare examples, or reference different App categories.
    - Read [foundations-and-review.md](references/foundations-and-review.md) for every new page, redesign, or UI review.
    - Read [adaptive-switching.md](references/adaptive-switching.md) when phone, foldable, tablet, landscape, split-screen, freeform window, bottom-tab-to-side-nav, stack-to-list-detail, or breakpoint switching is in scope.
+   - Read [official-icon-library.md](references/official-icon-library.md) when selecting, implementing, auditing, or replacing icons; when the user asks for Huawei official icons, HarmonyOS Symbol, system icons, toolbar icons, tab icons, status icons, or app/service iconography.
+   - Read [icon-auto-matching.md](references/icon-auto-matching.md) when designing a new App, analyzing an existing App's features, generating a navigation model, building a toolbar/action system, or when icons should be paired automatically from App purpose, page archetype, commands, states, and data types.
+   - Read [dark-mode-adaptation.md](references/dark-mode-adaptation.md) when designing, implementing, or reviewing dark mode, deep color, night use, semantic color tokens, material readability, dark charts/maps/media, or theme switching.
+   - Read [ui-optimization-playbook.md](references/ui-optimization-playbook.md) when optimizing an existing App UI, improving visual quality, reducing AI-generated design smell, converting a rough page into a production-native HarmonyOS surface, or when GitHub/UI Skill benchmarking is requested.
+   - Read [github-ui-skill-patterns.md](references/github-ui-skill-patterns.md) when extending this Skill from public GitHub UI/design Skill methods or when source attribution for reused Skill patterns is needed.
    - Read [mainstream-benchmarking.md](references/mainstream-benchmarking.md) when comparing popular apps or extending the reference corpus.
    - Read [official-sources.md](references/official-sources.md) when citations, source freshness, screenshots, or implementation documentation are needed.
    - Read [devEco-ui-optimization.md](references/devEco-ui-optimization.md) when implementing or reviewing UI inside a DevEco Studio project, especially for responsive layout, safe areas, material pitfalls, dark mode, animation, rendering performance, or ArkUI Inspector verification.
@@ -57,6 +63,8 @@ Do not make a dense utility page fully transparent merely to satisfy a request f
 - Use spacing, alignment, typography, and content density before adding borders, shadows, or blur.
 - Use cards only for real grouping or repeated units. Avoid cards inside cards.
 - Let one visual element lead each viewport: content, a key metric, or a primary task.
+- Classify each design conclusion as a durable foundation, a versioned platform observation, or a project-specific choice. Do not present a screenshot observation or house style as an official platform requirement.
+- When using screenshots, record the source image, visible evidence, inferred pattern, transfer conditions, and what must not be copied. Prefer repeated patterns across several first-party apps over a one-off decorative detail.
 
 ### 4. Apply immersive material deliberately
 
@@ -71,11 +79,14 @@ Do not make a dense utility page fully transparent merely to satisfy a request f
 
 Include launch, restore, loading, empty, error, offline, permission request/denial, disabled, selected, pressed, focused, keyboard, long-content, and interrupted/background-return states as applicable. Define scroll behavior for collapsing headers, floating controls, and material transitions. Specify phone, foldable, tablet, landscape, dark-mode, font-scale, and accessibility behavior when they affect the layout.
 Define explicit page-switching rules when adaptation is in scope: bottom tabs to side tabs/navigation, stack to list-detail, single-column to two-column dashboard, floating toolbar to side tool rail, or immersive chrome changes by breakpoint.
+Define icon behavior as part of the system, not decoration: source, semantic name, selected/pressed/disabled state, color inheritance, touch target, text label relationship, and whether the icon comes from HarmonyOS Symbol, the official icon library, project assets, or product-specific artwork.
+For new App designs and redesigns, automatically produce an icon matching plan from the App's navigation destinations, primary actions, secondary commands, object types, and status states. Use [icon-auto-matching.md](references/icon-auto-matching.md) before naming or importing icon assets.
+Design light and dark modes as paired systems. Define semantic colors, material surfaces, icon colors, chart/map/media treatment, and state contrast for both themes instead of deriving dark mode by inversion.
 
 ### 6. Implement with ArkUI when requested
 
 - Follow the repository's existing ArkUI architecture, components, tokens, and SDK level.
-- Prefer HarmonyOS system components, Symbol resources, system material, safe-area handling, and adaptive layout APIs.
+- Prefer HarmonyOS system components, Symbol resources, official icon-library assets, semantic color resources, system material, safe-area handling, and adaptive layout APIs.
 - Verify current API names and version requirements through the official links in [official-sources.md](references/official-sources.md); do not invent unavailable modifiers.
 - Separate design tokens from page data and keep repeated item rendering lazy where appropriate.
 - Preserve accessibility labels, touch targets, contrast, font scaling, and reduced-motion behavior.
@@ -107,14 +118,17 @@ For a native HarmonyOS App request, provide:
 3. Component and state inventory, including system back, loading, error, permission, and background-return behavior when relevant.
 4. Material map with explicit surfaces and thickness choices.
 5. Floating light implementation notes: `ImmersiveStyle`, `systemMaterial` placement, background transparency, fallback, and verification risks when material is requested.
-6. Color, typography, spacing, radius, icon, and motion decisions.
-7. Phone, foldable, tablet, landscape, dark mode, font-scale behavior, and breakpoint/page-switching rules as applicable.
+6. Color, typography, spacing, radius, icon-system, and motion decisions, including a semantic icon matching table and which icons use HarmonyOS Symbol, official icon-library assets, or project-owned custom icons.
+7. Phone, foldable, tablet, landscape, dark mode, font-scale behavior, theme-token behavior, and breakpoint/page-switching rules as applicable.
 8. ArkUI implementation notes or `.ets` code when requested, including SDK assumptions and project integration points.
 9. Verification findings, tested interaction path, and remaining assumptions.
 
 ## Guardrails
 
 - Extract reusable principles from references; do not copy brand assets, proprietary icons, exact layouts, or marketing artwork.
+- Do not redistribute Huawei official icon-library packages or proprietary first-party app icons unless the project has explicit permission. Link to official sources, use built-in Symbol resources when available, and create project-owned icons for product-specific concepts.
+- Do not auto-pair icons by visual resemblance alone. Pair icons by user intent, command semantics, destination identity, object state, and accessibility label.
+- Do not create dark mode by simple inversion or by lowering opacity globally. Preserve hierarchy, contrast, semantic state, and material readability in both themes.
 - Do not equate beauty with maximum translucency, maximum radius, or excessive animation.
 - Do not place glass behind long-form text, dense tables, or critical numeric data unless contrast is demonstrably stable.
 - Do not use random blur and opacity values as a substitute for HarmonyOS system material.

@@ -8,9 +8,34 @@ Use this reference for every new page, redesign, screenshot reconstruction, and 
 - Layout and spacing
 - Surfaces and cards
 - Color and typography
+- Dark mode adaptation
 - Icons, controls, and motion
 - Required states
 - Review checklist and result format
+- Evidence and transfer discipline
+- UI optimization playbook
+
+## Evidence and transfer discipline
+
+Separate design knowledge into three layers:
+
+- **Durable foundation**: hierarchy, feedback, continuity, readability, accessibility, state truth, and user control.
+- **Versioned platform observation**: current system materials, component appearance, navigation treatment, and patterns observed in first-party apps. Record the device, window, theme, and capture/check date.
+- **Project overlay**: brand personality, business emphasis, and house style. Never describe this layer as a HarmonyOS requirement.
+
+For screenshot-led work, use this chain:
+
+1. Name the visible evidence, such as a floating bottom island, uninterrupted map canvas, or four-column utility grid.
+2. Infer the job it performs, such as preserving context, shortening reach, or increasing wide-window scan density.
+3. State the transfer condition: page archetype, width class, content density, theme, and input.
+4. State the exclusion: artwork, exact layout, proprietary icon, promotion copy, and brand-specific decoration are not reusable.
+5. Validate the transferred pattern with real content, long text, large font, light/dark extremes, and interaction states.
+
+Treat a repeated observation across multiple first-party apps as stronger evidence than a single screenshot. Treat exact dimensions, opacity, blur, radius, and shadow measured from an image as observations, not platform tokens, until verified in official documentation or the target SDK.
+
+## UI optimization playbook
+
+For existing App improvement, rough-to-polished redesign, or flagship-quality UI work, read [ui-optimization-playbook.md](ui-optimization-playbook.md). Use it to turn review findings into App-shell, token, component-state, icon, dark-mode, multi-device, and rendered-QA changes.
 
 ## Visual hierarchy
 
@@ -43,6 +68,18 @@ Use this reference for every new page, redesign, screenshot reconstruction, and 
 - Keep error, warning, success, and informational colors distinct from decorative accents.
 - Verify contrast over every material and image-backed surface.
 
+## Dark mode adaptation
+
+For dark-mode design or review, read [dark-mode-adaptation.md](dark-mode-adaptation.md). Treat dark mode as a full theme system: semantic colors, surface depth, material readability, icon foreground, chart/map/media palettes, and component states must be specified separately from light mode.
+
+Check:
+
+- whether each semantic role has light and dark values;
+- whether material-backed controls remain readable over bright and dark content;
+- whether icons, badges, charts, maps, and empty states remain legible;
+- whether selected, pressed, focused, hover, disabled, warning, error, success, and offline states remain distinct;
+- whether system bars, sheets, dialogs, keyboard-visible forms, and wide-window layouts work in dark mode.
+
 ## Typography
 
 - Prefer HarmonyOS system typography and support font scaling.
@@ -53,7 +90,7 @@ Use this reference for every new page, redesign, screenshot reconstruction, and 
 
 ## Icons and controls
 
-- Prefer HarmonyOS Symbol or the repository's established icon library.
+- Prefer HarmonyOS Symbol or the repository's established icon library. For automatic App-level pairing, read [icon-auto-matching.md](icon-auto-matching.md).
 - Use familiar icons for common commands and add accessible labels or tooltips where needed.
 - Use swatches for color, segmented controls for modes, toggles for binary settings, sliders/steppers for numeric values, and menus for option sets.
 - Keep touch targets large enough even when visual glyphs are compact.

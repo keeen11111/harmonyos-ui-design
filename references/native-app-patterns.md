@@ -2,6 +2,8 @@
 
 Use these observations as design evidence, not as templates to copy. Source pages and screenshot locations are listed in [official-sources.md](official-sources.md).
 
+For the detailed 2026 tablet screenshot study covering AppGallery, Health, Notes, commerce, service hub, Video, Clock, Maps, and Music, read [first-party-tablet-patterns.md](first-party-tablet-patterns.md).
+
 ## Current pattern synthesis
 
 HarmonyOS first-party interfaces combine two visual modes:
