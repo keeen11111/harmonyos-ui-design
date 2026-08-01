@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="HarmonyOS UI Best 是面向多家 AI Agent 的鸿蒙 ArkUI UI 设计、优化、多设备适配、图标匹配与深色模式方法包。"
+    />
+    <title>HarmonyOS UI Best</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header" aria-label="站点导航">
+      <a class="brand" href="#top" aria-label="HarmonyOS UI Best 首页">
+        <span class="brand-mark" aria-hidden="true">H</span>
+        <span>HarmonyOS UI Best</span>
+      </a>
+      <nav class="nav-links" aria-label="主要链接">
+        <a href="#features">能力</a>
+        <a href="#generator">Prompt</a>
+        <a href="#install">安装</a>
+        <a href="#references">结构</a>
+      </nav>
+      <a class="github-link" href="https://github.com/keeen11111/harmonyos-ui-design-Best" target="_blank" rel="noreferrer">
+        GitHub
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">面向 Codex / Claude / Cursor / Gemini / Cline / Continue</p>
+          <h1>把 AI 变成更懂鸿蒙原生 UI 的<span class="keep">设计搭子</span></h1>
+          <p class="hero-lede">
+            一套为 HarmonyOS、ArkUI 和 DevEco Studio 准备的 UI 方法包。它让模型不只会写页面，
+            还能理解第一方 App 规律、多设备结构、官方图标、深色模式和真实产品状态。
+          </p>
+
+          <div class="hero-actions">
+            <a class="primary-action" href="#generator">生成专属 Prompt</a>
+            <a class="secondary-action" href="#install">查看安装方式</a>
+          </div>
+
+          <div class="install-snippet" aria-label="快速安装命令">
+            <code>git clone https://github.com/keeen11111/harmonyos-ui-design-Best.git ~/.codex/skills/harmonyos-ui-best</code>
+            <button class="copy-button" type="button" data-copy="git clone https://github.com/keeen11111/harmonyos-ui-design-Best.git ~/.codex/skills/harmonyos-ui-best">
+              复制
+            </button>
+          </div>
+        </div>
+
+        <aside class="prompt-studio" id="generator" aria-labelledby="generator-title">
+          <div class="studio-header">
+            <p class="eyebrow">Prompt Studio</p>
+            <h2 id="generator-title">生成你的鸿蒙 UI 指令</h2>
+          </div>
+
+          <form class="prompt-form">
+            <label>
+              App 类型
+              <select id="appType">
+                <option value="健康数据 App">健康数据 App</option>
+                <option value="地图出行 App">地图出行 App</option>
+                <option value="笔记创作 App">笔记创作 App</option>
+                <option value="商城服务 App">商城服务 App</option>
+                <option value="媒体播放 App">媒体播放 App</option>
+                <option value="智能设备 App">智能设备 App</option>
+              </select>
+            </label>
+
+            <fieldset>
+              <legend>目标设备</legend>
+              <label><input type="checkbox" name="device" value="phone" checked /> 手机</label>
+              <label><input type="checkbox" name="device" value="foldable" checked /> 折叠屏</label>
+              <label><input type="checkbox" name="device" value="tablet" checked /> 平板</label>
+              <label><input type="checkbox" name="device" value="pc" /> PC/自由窗口</label>
+            </fieldset>
+
+            <label>
+              输出重点
+              <select id="focus">
+                <option value="完整 UI 优化方案">完整 UI 优化方案</option>
+                <option value="ArkUI 页面实现">ArkUI 页面实现</option>
+                <option value="官方图标匹配表">官方图标匹配表</option>
+                <option value="深色模式 token">深色模式 token</option>
+                <option value="平板宽屏布局">平板宽屏布局</option>
+              </select>
+            </label>
+
+            <label>
+              主题
+              <select id="themeMode">
+                <option value="同时设计亮色和深色模式">亮色 + 深色</option>
+                <option value="优先深色模式">深色优先</option>
+                <option value="优先亮色模式">亮色优先</option>
+              </select>
+            </label>
+          </form>
+
+          <div class="generated-prompt">
+            <div class="prompt-toolbar">
+              <span>生成结果</span>
+              <button class="copy-button" type="button" id="copyPrompt">复制 Prompt</button>
+            </div>
+            <pre id="promptOutput"></pre>
+          </div>
+        </aside>
+      </section>
+
+      <section class="problem-band" aria-label="它解决的问题">
+        <div>
+          <strong>不再只是“好看一点”</strong>
+          <span>它会要求模型解释页面锚点、导航、状态、材质、图标、暗色、多端适配和 ArkUI 落地。</span>
+        </div>
+        <div>
+          <strong>不复制华为资产</strong>
+          <span>只吸收布局、层级、密度和交互规律，避免照搬品牌图标、截图和营销素材。</span>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="section-heading">
+          <p class="eyebrow">Capabilities</p>
+          <h2>给 AI 补上的鸿蒙 UI <span class="keep">判断力</span></h2>
+          <p>每个能力都对应仓库里的 reference 文件，模型可以按任务加载，不需要一次塞满上下文。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="feature-index">01</span>
+            <h3>第一方截图学习</h3>
+            <p>从 AppGallery、健康、笔记、地图、音乐等截图中提炼平板与宽屏 UI 规律。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-index">02</span>
+            <h3>多设备适配</h3>
+            <p>手机、折叠屏、平板、分屏、自由窗口、穿戴、智慧屏和车机都有结构规则。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-index">03</span>
+            <h3>自动图标匹配</h3>
+            <p>根据 App 类型、导航、命令、对象和状态，生成 HarmonyOS Symbol / 官方图标 / 自有图标方案。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-index">04</span>
+            <h3>深色模式系统</h3>
+            <p>用语义 token、材质、图表、地图、媒体和状态重新设计暗色，而不是简单反色。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-index">05</span>
+            <h3>ArkUI 落地</h3>
+            <p>面向 DevEco Studio、`.ets` 页面、系统组件、生命周期状态、安全区和 Inspector 检查。</p>
+          </article>
+          <article class="feature-card">
+            <span class="feature-index">06</span>
+            <h3>UI 优化闭环</h3>
+            <p>把页面从 Functional 推进到 Native、Polished、Flagship，而不是停在“能跑”。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section method-section">
+        <div class="section-heading">
+          <p class="eyebrow">Workflow</p>
+          <h2>从一句需求到<span class="keep">可落地的</span><span class="keep">鸿蒙界面</span></h2>
+        </div>
+        <ol class="method-list">
+          <li><span>01</span><strong>识别 App 目标</strong><p>先确认用户任务、页面类型、入口、导航模型和最高频操作。</p></li>
+          <li><span>02</span><strong>选择空间模型</strong><p>内容沉浸、安静工具或创作画布，不用玻璃效果掩盖弱层级。</p></li>
+          <li><span>03</span><strong>生成系统方案</strong><p>输出图标匹配、暗色 token、多端结构、状态清单和 ArkUI 实现要点。</p></li>
+          <li><span>04</span><strong>验证真实表面</strong><p>检查安全区、系统返回、键盘、字体缩放、暗色、宽屏和状态完整性。</p></li>
+        </ol>
+      </section>
+
+      <section class="section references" id="references">
+        <div class="section-heading">
+          <p class="eyebrow">Reference Map</p>
+          <h2>不是一个提示词，是一组<span class="keep">可路由的方法文件</span></h2>
+        </div>
+        <div class="reference-list">
+          <div><code>ui-optimization-playbook.md</code><span>粗糙页面到旗舰级 UI 的优化流程</span></div>
+          <div><code>adaptive-switching.md</code><span>多设备、多窗口、折叠屏和平板适配</span></div>
+          <div><code>icon-auto-matching.md</code><span>按 App 类型自动匹配图标语义</span></div>
+          <div><code>dark-mode-adaptation.md</code><span>完整深色模式设计系统</span></div>
+          <div><code>official-icon-library.md</code><span>华为官方图标库与 Symbol 使用边界</span></div>
+          <div><code>first-party-tablet-patterns.md</code><span>华为第一方平板截图规律</span></div>
+        </div>
+      </section>
+
+      <section class="section install-section" id="install">
+        <div class="section-heading">
+          <p class="eyebrow">Install</p>
+          <h2>给不同 Agent 使用</h2>
+          <p>Codex 可以直接安装为 Skill；其他 Agent 可以把本仓库作为项目规则、知识库或上下文包读取。</p>
+        </div>
+        <div class="install-grid">
+          <article>
+            <h3>Codex</h3>
+            <pre><code>git clone https://github.com/keeen11111/harmonyos-ui-design-Best.git "$env:USERPROFILE\.codex\skills\harmonyos-ui-best"</code></pre>
+          </article>
+          <article>
+            <h3>其他 Agent</h3>
+            <pre><code>读取 SKILL.md
+按任务加载 references/*.md
+在提示词中要求使用 harmonyos-ui-best</code></pre>
+          </article>
+        </div>
+      </section>
+
+      <section class="boundary-section" aria-label="设计边界">
+        <div>
+          <p class="eyebrow">Boundary</p>
+          <h2>学习规律，<span class="keep">不复制资产</span></h2>
+        </div>
+        <p>
+          这套方法会学习华为官方设计语言和第一方 App 的 UI 规律，但不会鼓励复制华为 App 图标、Logo、
+          设备渲染图、营销素材、完整布局或官方图标库资源。它更像一套判断力，而不是素材包。
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>HarmonyOS UI Best</span>
+      <a href="https://github.com/keeen11111/harmonyos-ui-design-Best" target="_blank" rel="noreferrer">GitHub 仓库</a>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
