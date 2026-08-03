@@ -1,4 +1,4 @@
 interface:
   display_name: "HarmonyOS UI Best"
-  short_description: "Master-level HarmonyOS ArkUI design, optimization, icons, dark mode, and multi-device adaptation"
-  default_prompt: "Use $harmonyos-ui-best to design or optimize a premium native HarmonyOS ArkUI App interface with adaptive layout, icon matching, dark mode, and production states."
+  short_description: "HarmonyOS ArkUI design with default floating-light navigation and Kit guidance"
+  default_prompt: "Use $harmonyos-ui-best to design or implement a native HarmonyOS ArkUI App with automatic floating-light navigation, the right components, Kit capabilities, adaptive layout, and production states."

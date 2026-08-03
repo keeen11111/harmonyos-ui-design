@@ -1,6 +1,6 @@
 # Official source catalog
 
-Last checked: 2026-08-01. Prefer the current page content over summaries in this Skill when the two differ.
+Last checked: 2026-08-03. Prefer the current page content over summaries in this Skill when the two differ.
 
 ## Core HarmonyOS design guidance
 
@@ -32,6 +32,12 @@ Last checked: 2026-08-01. Prefer the current page content over summaries in this
 
 ## Implementation and quality
 
+- ArkUI declarative components: https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkui-declarative-comp
+- ArkTS UI development: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-ui-development-V5
+- ArkUI attribute animation: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/arkts-attribute-animation-V5
+- Canvas rendering context: https://developer.huawei.com/consumer/cn/doc/harmonyos-references-V5/ts-canvasrenderingcontext-V5
+- HarmonyOS Kit overview: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides-V5/harmonyos-kit-overview-V5
+- Official HarmonyOS cases: https://github.com/harmonyos-cases
 - System material API: https://developer.huawei.com/consumer/cn/doc/harmonyos-references/arkts-apis-uimaterial
 - SymbolGlyph: https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-symbolglyph
 - SymbolSpan: https://developer.huawei.com/consumer/cn/doc/harmonyos-references/ts-basic-components-symbolspan

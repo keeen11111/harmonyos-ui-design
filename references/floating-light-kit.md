@@ -35,6 +35,25 @@ Use these as the default mapping:
 | Half-modal sheet, popover, rich dialog | `THICK` or `ULTRA_THICK` | Keep longer text, forms, or confirmation readable |
 | Dense utility cards, data tables, payment amounts | Prefer opaque stable surface | Do not use glass as decoration |
 
+## Automatic navigation policy
+
+Treat floating material navigation as the default for native App work. Apply it without waiting for a separate "glass" or "Immersive Light" request when all of the following are true:
+
+- The target SDK supports `uiMaterial.ImmersiveMaterial`.
+- The navigation overlays meaningful content or needs a clear elevated layer.
+- Text, icons, touch targets, safe areas, and system bars remain reliable.
+
+Apply these defaults:
+
+| Navigation surface | Default treatment | Automatic adaptation |
+| --- | --- | --- |
+| Top/back/title bar | Floating `ULTRA_THIN` material | Raise to `THIN` over varied or lower-contrast content. |
+| Bottom tabs / persistent action bar | Floating `THIN` material | Switch to side navigation on wide layouts; retain material when it remains a floating layer. |
+| Compact floating toolbar | Floating `THIN` material | Raise to `REGULAR` or `THICK` over photos, maps, or canvas content. |
+| Side navigation | Material only when it overlays content | Prefer a stable opaque rail when it permanently owns layout space. |
+
+Do not force floating material navigation on settings, data-entry, payment, identity, dense utility, or long-reading surfaces. Use a stable opaque surface when contrast, performance, device support, or interaction reachability is uncertain. State the selected fallback and its reason in the implementation notes.
+
 ## Component recipe
 
 Use a small helper component or builder for repeated floating surfaces. Match the project's local component style before adding a new abstraction.

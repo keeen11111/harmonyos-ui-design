@@ -1,11 +1,15 @@
 ---
 name: harmonyos-ui-best
-description: Master-level design, redesign, review, or implementation of polished native HarmonyOS App interfaces inside DevEco Studio projects using ArkUI and Huawei visual language. Use for HarmonyOS App UI/UX, .ets pages/components, resources, screenshot-to-App work, UI aesthetic review, native-app styling, Immersive Light/floating light, systemMaterial, uiMaterial.ImmersiveMaterial, adaptive page switching, multi-device behavior, automatic icon matching from HarmonyOS Symbol or Huawei official icon sources, dark-mode adaptation, App-level UI optimization, lifecycle states, and requests to make an existing HarmonyOS App more refined, native, premium, or beautiful. Do not use it for generic web UI unless the user explicitly asks for a HarmonyOS-style web mockup.
+description: Master-level design, redesign, review, or implementation of polished native HarmonyOS App interfaces inside DevEco Studio projects using ArkUI and Huawei visual language. Use for HarmonyOS App UI/UX, .ets pages/components, resources, screenshot-to-App work, UI aesthetic review, native-app styling, ArkUI component selection, ArkUI Kit, Window Kit, Graphics Kit, AI Kit, Canvas, custom drawing, animation, Immersive Light/floating light, systemMaterial, uiMaterial.ImmersiveMaterial, adaptive page switching, multi-device behavior, default floating-light navigation, automatic icon matching from HarmonyOS Symbol or Huawei official icon sources, dark-mode adaptation, App-level UI optimization, lifecycle states, and requests to make an existing HarmonyOS App more refined, native, premium, or beautiful. Do not use it for generic web UI unless the user explicitly asks for a HarmonyOS-style web mockup.
 ---
 
 # HarmonyOS UI Best
 
 Design native HarmonyOS Apps that feel native, calm, spatial, and content-led. The deliverable must fit an actual HarmonyOS project: page structure, navigation, state behavior, ArkUI component choices, safe-area handling, and device adaptation matter as much as visual polish. Treat glass as a system material for separating interactive layers from content, not as decoration applied to every container.
+
+## Built-in default: floating-light navigation
+
+Treat the Floating Light Kit policy as built into this Skill, not as a separate Skill the caller must invoke. For every native App navigation surface, automatically select floating `uiMaterial.ImmersiveMaterial` when the target SDK supports it and the surface overlays meaningful content: use `ULTRA_THIN` for top/back/title bars, `THIN` for bottom navigation, and a stronger level over variable content. Apply an opaque, stable fallback for unsupported SDKs or when contrast, density, performance, or reachability makes floating material unsuitable. Do not ask the caller to opt in; report the chosen treatment and fallback in the result.
 
 ## App boundary
 
@@ -23,7 +27,7 @@ Design native HarmonyOS Apps that feel native, calm, spatial, and content-led. T
 4. If the user asks for a style direction or examples, select one primary style case and at most one secondary style case before choosing colors or materials.
 5. Read only the references required for the task:
    - Read [immersive-light.md](references/immersive-light.md) for glass, translucency, full-bleed content, floating controls, sheets, dialogs, media, map, weather, or gallery work.
-   - Read [floating-light-kit.md](references/floating-light-kit.md) when implementing Immersive Light, floating light, `systemMaterial`, `uiMaterial.ImmersiveMaterial`, translucent navigation, floating tool palettes, or material-backed sheets/dialogs.
+   - Read [floating-light-kit.md](references/floating-light-kit.md) for every top-level navigation, bottom navigation, back/title bar, side navigation, floating toolbar, Immersive Light, `systemMaterial`, `uiMaterial.ImmersiveMaterial`, translucent navigation, or material-backed sheet/dialog. Apply its automatic navigation policy by default.
    - Read [native-app-patterns.md](references/native-app-patterns.md) when choosing visual hierarchy or benchmarking Huawei system and first-party apps.
    - Read [first-party-tablet-patterns.md](references/first-party-tablet-patterns.md) when the user provides Huawei/HarmonyOS screenshots, asks to learn from built-in apps, or needs a tablet/wide-window home, dashboard, media, map, commerce, notes, health, or utility layout.
    - Read [style-cases.md](references/style-cases.md) when the user wants to choose a visual style, compare examples, or reference different App categories.
@@ -37,6 +41,7 @@ Design native HarmonyOS Apps that feel native, calm, spatial, and content-led. T
    - Read [mainstream-benchmarking.md](references/mainstream-benchmarking.md) when comparing popular apps or extending the reference corpus.
    - Read [official-sources.md](references/official-sources.md) when citations, source freshness, screenshots, or implementation documentation are needed.
    - Read [devEco-ui-optimization.md](references/devEco-ui-optimization.md) when implementing or reviewing UI inside a DevEco Studio project, especially for responsive layout, safe areas, material pitfalls, dark mode, animation, rendering performance, or ArkUI Inspector verification.
+   - Read [arkui-components-and-kits.md](references/arkui-components-and-kits.md) when selecting ArkUI components, designing a component tree, implementing navigation/list/grid/form/media/canvas UI, using animation or custom drawing, or deciding whether ArkUI Kit, Window Kit, Graphics Kit, or AI Kit is relevant.
 
 ## Design workflow
 
@@ -68,6 +73,8 @@ Do not make a dense utility page fully transparent merely to satisfy a request f
 
 ### 4. Apply immersive material deliberately
 
+- Default to the automatic navigation policy in [floating-light-kit.md](references/floating-light-kit.md): where the target SDK supports `uiMaterial.ImmersiveMaterial`, build top navigation, bottom navigation, and floating toolbars as separated floating material surfaces. Select thickness from the content beneath; do not require the user to ask for glass explicitly.
+- Downgrade automatically to a stable opaque or non-floating navigation surface for dense settings/forms, critical data, insufficient contrast, unsupported SDKs, low-capability devices, or any case where the floating layer harms readability or reachability. State the reason and fallback in the output.
 - Prefer HarmonyOS system material and its user-adjustable intensity behavior over hand-tuned translucent fills.
 - For implementation, use `uiMaterial.ImmersiveMaterial` and `systemMaterial` when the target SDK supports them; otherwise state the fallback surface and SDK limitation.
 - Map material thickness to position and content complexity using [immersive-light.md](references/immersive-light.md).
@@ -86,6 +93,8 @@ Design light and dark modes as paired systems. Define semantic colors, material 
 ### 6. Implement with ArkUI when requested
 
 - Follow the repository's existing ArkUI architecture, components, tokens, and SDK level.
+- Choose the simplest native component that preserves the interaction model. Consult [arkui-components-and-kits.md](references/arkui-components-and-kits.md) before replacing a system component with a custom implementation or adding a Kit.
+- Treat a Kit as a capability boundary, not a visual style: use ArkUI Kit for declarative UI and state, Window Kit for window or immersive-chrome behavior, Graphics Kit for Canvas/rendering effects, and AI Kit only when the UI exposes an approved AI interaction. Confirm the required module, permission, API name, and target SDK from official documentation before coding.
 - Prefer HarmonyOS system components, Symbol resources, official icon-library assets, semantic color resources, system material, safe-area handling, and adaptive layout APIs.
 - Verify current API names and version requirements through the official links in [official-sources.md](references/official-sources.md); do not invent unavailable modifiers.
 - Separate design tokens from page data and keep repeated item rendering lazy where appropriate.
@@ -117,11 +126,12 @@ For a native HarmonyOS App request, provide:
 2. Screen/page anatomy and hierarchy.
 3. Component and state inventory, including system back, loading, error, permission, and background-return behavior when relevant.
 4. Material map with explicit surfaces and thickness choices.
-5. Floating light implementation notes: `ImmersiveStyle`, `systemMaterial` placement, background transparency, fallback, and verification risks when material is requested.
+5. Navigation-material decision: automatically selected floating-light treatment for top/bottom/toolbar navigation, `ImmersiveStyle`, `systemMaterial` placement, background transparency, fallback, and verification risks. State why opaque navigation is used if the automatic policy is downgraded.
 6. Color, typography, spacing, radius, icon-system, and motion decisions, including a semantic icon matching table and which icons use HarmonyOS Symbol, official icon-library assets, or project-owned custom icons.
 7. Phone, foldable, tablet, landscape, dark mode, font-scale behavior, theme-token behavior, and breakpoint/page-switching rules as applicable.
 8. ArkUI implementation notes or `.ets` code when requested, including SDK assumptions and project integration points.
-9. Verification findings, tested interaction path, and remaining assumptions.
+9. Component-to-Kit rationale for any non-trivial page: the selected native components, any Kit used, why it is needed, and the fallback when the target SDK cannot provide it.
+10. Verification findings, tested interaction path, and remaining assumptions.
 
 ## Guardrails
 
