@@ -1,11 +1,17 @@
 ---
 name: harmonyos-ui-best
-description: Master-level design, redesign, review, or implementation of polished native HarmonyOS App interfaces inside DevEco Studio projects using ArkUI and Huawei visual language. Use for HarmonyOS App UI/UX, .ets pages/components, resources, screenshot-to-App work, UI aesthetic review, native-app styling, ArkUI component selection, ArkUI Kit, Window Kit, Graphics Kit, AI Kit, Canvas, custom drawing, animation, Immersive Light/floating light, systemMaterial, uiMaterial.ImmersiveMaterial, adaptive page switching, multi-device behavior, default floating-light navigation, automatic icon matching from HarmonyOS Symbol or Huawei official icon sources, dark-mode adaptation, App-level UI optimization, lifecycle states, and requests to make an existing HarmonyOS App more refined, native, premium, or beautiful. Do not use it for generic web UI unless the user explicitly asks for a HarmonyOS-style web mockup.
+description: Master-level design, redesign, review, or implementation of polished native HarmonyOS App interfaces inside DevEco Studio projects using ArkUI and Huawei visual language. Use for HarmonyOS App UI/UX, .ets pages/components, resources, screenshot-to-App work, UI aesthetic review, native-app styling, default Huawei native UI style, ArkUI component selection, ArkUI Kit, Window Kit, Graphics Kit, AI Kit, Canvas, custom drawing, animation, Immersive Light/floating light, systemMaterial, uiMaterial.ImmersiveMaterial, adaptive page switching, multi-device behavior, default floating-light navigation, automatic icon matching from HarmonyOS Symbol or Huawei official icon sources, dark-mode adaptation, App-level UI optimization, lifecycle states, and requests to make an existing HarmonyOS App more refined, native, premium, or beautiful. Do not use it for generic web UI unless the user explicitly asks for a HarmonyOS-style web mockup.
 ---
 
 # HarmonyOS UI Best
 
 Design native HarmonyOS Apps that feel native, calm, spatial, and content-led. The deliverable must fit an actual HarmonyOS project: page structure, navigation, state behavior, ArkUI component choices, safe-area handling, and device adaptation matter as much as visual polish. Treat glass as a system material for separating interactive layers from content, not as decoration applied to every container.
+
+## Built-in default: Huawei native visual profile
+
+Apply the Huawei native visual profile whenever the caller does not specify a style. Do not ask a style-selection question. Infer the page archetype and choose the spatial model, then use a calm semantic canvas; strong type, spacing, and alignment hierarchy; system components and HarmonyOS Symbol icons; restrained, consistent rounding; paired light/dark semantic tokens; direct-manipulation motion; adaptive phone-to-wide layout; and the built-in floating-light navigation policy. Use immersive full-bleed content only when the content itself is meaningful, otherwise use the calm-utility model.
+
+Preserve an existing project's established design system and honor an explicit user style request. When neither exists, this profile is mandatory for designs, redesigns, reviews, and ArkUI implementations. Explain the chosen visual decisions in the result but do not require the caller to describe them first.
 
 ## Built-in default: floating-light navigation
 
@@ -24,7 +30,7 @@ Treat the Floating Light Kit policy as built into this Skill, not as a separate 
 1. Identify the App context: new App or existing App, entry page, target device, target SDK, navigation model, and whether the user wants a design specification or working ArkUI implementation.
 2. Identify the page archetype: media, weather, map, gallery, dashboard, list/detail, form, settings, editor, commerce, or conversation.
 3. Identify the requested output: App information architecture, visual direction, wireframe/specification, ArkUI implementation, screenshot reconstruction, redesign, or review.
-4. If the user asks for a style direction or examples, select one primary style case and at most one secondary style case before choosing colors or materials.
+4. If the user asks for a style direction or examples, select one primary style case and at most one secondary style case before choosing colors or materials. Otherwise, apply the built-in Huawei native visual profile without requesting style input.
 5. Read only the references required for the task:
    - Read [immersive-light.md](references/immersive-light.md) for glass, translucency, full-bleed content, floating controls, sheets, dialogs, media, map, weather, or gallery work.
    - Read [floating-light-kit.md](references/floating-light-kit.md) for every top-level navigation, bottom navigation, back/title bar, side navigation, floating toolbar, Immersive Light, `systemMaterial`, `uiMaterial.ImmersiveMaterial`, translucent navigation, or material-backed sheet/dialog. Apply its automatic navigation policy by default.
@@ -32,6 +38,7 @@ Treat the Floating Light Kit policy as built into this Skill, not as a separate 
    - Read [first-party-tablet-patterns.md](references/first-party-tablet-patterns.md) when the user provides Huawei/HarmonyOS screenshots, asks to learn from built-in apps, or needs a tablet/wide-window home, dashboard, media, map, commerce, notes, health, or utility layout.
    - Read [style-cases.md](references/style-cases.md) when the user wants to choose a visual style, compare examples, or reference different App categories.
    - Read [foundations-and-review.md](references/foundations-and-review.md) for every new page, redesign, or UI review.
+   - Read [harmonyos-design-language.md](references/harmonyos-design-language.md) when establishing visual direction, translating a brief into HarmonyOS style, designing multi-device input behavior, choosing typography or color emphasis, or reviewing whether a page feels spatial but restrained.
    - Read [adaptive-switching.md](references/adaptive-switching.md) when phone, foldable, tablet, landscape, split-screen, freeform window, bottom-tab-to-side-nav, stack-to-list-detail, or breakpoint switching is in scope.
    - Read [official-icon-library.md](references/official-icon-library.md) when selecting, implementing, auditing, or replacing icons; when the user asks for Huawei official icons, HarmonyOS Symbol, system icons, toolbar icons, tab icons, status icons, or app/service iconography.
    - Read [icon-auto-matching.md](references/icon-auto-matching.md) when designing a new App, analyzing an existing App's features, generating a navigation model, building a toolbar/action system, or when icons should be paired automatically from App purpose, page archetype, commands, states, and data types.
@@ -61,6 +68,8 @@ Use one of these models:
 - **Creation canvas**: Give the document, note, drawing, or editor most of the viewport. Keep tool surfaces contextual and subordinate.
 
 Do not make a dense utility page fully transparent merely to satisfy a request for glass. Translate the request into spatial layering while keeping text and controls readable.
+
+Before selecting decorative treatment, apply [harmonyos-design-language.md](references/harmonyos-design-language.md): establish a calm primary canvas, one coherent depth model, and motion that explains relationship or direct manipulation. Adapt the same task to touch, pointer, keyboard, and wider-device input rather than scaling a phone screen mechanically.
 
 ### 3. Build hierarchy before decoration
 
@@ -126,12 +135,13 @@ For a native HarmonyOS App request, provide:
 2. Screen/page anatomy and hierarchy.
 3. Component and state inventory, including system back, loading, error, permission, and background-return behavior when relevant.
 4. Material map with explicit surfaces and thickness choices.
-5. Navigation-material decision: automatically selected floating-light treatment for top/bottom/toolbar navigation, `ImmersiveStyle`, `systemMaterial` placement, background transparency, fallback, and verification risks. State why opaque navigation is used if the automatic policy is downgraded.
-6. Color, typography, spacing, radius, icon-system, and motion decisions, including a semantic icon matching table and which icons use HarmonyOS Symbol, official icon-library assets, or project-owned custom icons.
-7. Phone, foldable, tablet, landscape, dark mode, font-scale behavior, theme-token behavior, and breakpoint/page-switching rules as applicable.
-8. ArkUI implementation notes or `.ets` code when requested, including SDK assumptions and project integration points.
-9. Component-to-Kit rationale for any non-trivial page: the selected native components, any Kit used, why it is needed, and the fallback when the target SDK cannot provide it.
-10. Verification findings, tested interaction path, and remaining assumptions.
+5. Huawei native visual-profile decision: selected spatial model, hierarchy, system component/icon choices, semantic color and typography posture, motion, adaptive behavior, and any explicit user/project override.
+6. Navigation-material decision: automatically selected floating-light treatment for top/bottom/toolbar navigation, `ImmersiveStyle`, `systemMaterial` placement, background transparency, fallback, and verification risks. State why opaque navigation is used if the automatic policy is downgraded.
+7. Color, typography, spacing, radius, icon-system, and motion decisions, including a semantic icon matching table and which icons use HarmonyOS Symbol, official icon-library assets, or project-owned custom icons.
+8. Phone, foldable, tablet, landscape, dark mode, font-scale behavior, theme-token behavior, and breakpoint/page-switching rules as applicable.
+9. ArkUI implementation notes or `.ets` code when requested, including SDK assumptions and project integration points.
+10. Component-to-Kit rationale for any non-trivial page: the selected native components, any Kit used, why it is needed, and the fallback when the target SDK cannot provide it.
+11. Verification findings, tested interaction path, and remaining assumptions.
 
 ## Guardrails
 

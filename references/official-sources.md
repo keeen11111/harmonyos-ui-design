@@ -5,6 +5,10 @@ Last checked: 2026-08-03. Prefer the current page content over summaries in this
 ## Core HarmonyOS design guidance
 
 - Design portal: https://developer.huawei.com/consumer/cn/design/
+- Current design portal: https://developer.huawei.com/consumer/cn/design/?catalogVersion=V1
+- Design introduction: https://developer.huawei.com/consumer/cn/design/devstart/
+- Design concepts: https://developer.huawei.com/consumer/cn/design/concept/
+- Design resources: https://developer.huawei.com/consumer/cn/design/resource/?catalogVersion=V1
 - Design concepts: https://developer.huawei.com/consumer/cn/doc/design-guides/design-concepts-0000001795698445
 - Immersive Light: https://developer.huawei.com/consumer/cn/doc/design-guides/immersivelight-0000002612101053
 - Visual design: https://developer.huawei.com/consumer/cn/doc/design-guides/visual_design-0000001823497081
@@ -29,6 +33,7 @@ Last checked: 2026-08-03. Prefer the current page content over summaries in this
 - Dark mode: https://developer.huawei.com/consumer/cn/doc/design-guides/dark-mode-0000001823255497
 - Status bar: https://developer.huawei.com/consumer/cn/doc/design-guides/status-bar-0000001776775568
 - UX experience standards: https://developer.huawei.com/consumer/cn/doc/design-guides/ux-guidelines-overview-0000001760867048
+- Cursor interaction: https://developer.huawei.com/consumer/cn/doc/design-guides/hmi-cursor-0000001795531205
 
 ## Implementation and quality
 
@@ -52,6 +57,7 @@ Last checked: 2026-08-03. Prefer the current page content over summaries in this
 - Repeat rendering: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-new-rendering-control-repeat
 - Reusable components: https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/arkts-reusable
 - Multi-window interaction: https://developer.huawei.com/consumer/cn/doc/design-guides/system-features-multi-window-interaction-0000001795392917
+- App planning and multi-device development: https://developer.huawei.com/consumer/cn/app/planning
 
 ## Official app and screenshot sources
 
