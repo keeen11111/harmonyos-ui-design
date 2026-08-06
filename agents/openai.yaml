@@ -1,4 +1,4 @@
 interface:
   display_name: "HarmonyOS UI Best"
-  short_description: "Native HarmonyOS UI by default, with floating-light navigation and Kit guidance"
+  short_description: "Native HarmonyOS UI by default, with material navigation and Kit guidance"
   default_prompt: "Use $harmonyos-ui-best to design or implement a native HarmonyOS ArkUI App in the default Huawei visual style, without requiring a separate style brief."

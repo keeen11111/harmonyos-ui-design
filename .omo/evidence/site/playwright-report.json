@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "errors": [],
+  "captures": [
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 920,
+      "path": "D:\\harmony UI SKiLL\\harmonyos-ui-best\\.omo\\evidence\\site\\mobile.png",
+      "metrics": {
+        "title": "HarmonyOS UI Best",
+        "lang": "zh-CN",
+        "scrollWidth": 390,
+        "clientWidth": 390,
+        "prompt": "Use $harmonyos-ui-best to design and optimize a 健康数据 App.\n\n目标设备：手机、折叠屏、平板\n输出重点：完整 UI 优化方案\n主题要求：同时设计亮色和深色模式\n\n请给出：\n1. App 目标、入口页面、导航模型和页面空间模型；\n2. 首屏层级、内容锚点、组件结构和完整状态；\n3. HarmonyOS Symbol / 官方图标库 / 自有图标的匹配表；\n4. 亮色与深色模式的语义 token、材质和状态规则；\n5. 手机、折叠屏、平板和宽屏窗口的布局切换规则；\n6. ArkUI / DevEco Studio 实现要点与验证清单。\n\n不要复制华为品牌资产、官方 App 图标、完整截图布局或营销素材，只吸收可迁移的 UI 原则。",
+        "h1": "把 AI 变成更懂鸿蒙原生 UI 的设计搭子"
+      }
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 960,
+      "path": "D:\\harmony UI SKiLL\\harmonyos-ui-best\\.omo\\evidence\\site\\tablet.png",
+      "metrics": {
+        "title": "HarmonyOS UI Best",
+        "lang": "zh-CN",
+        "scrollWidth": 768,
+        "clientWidth": 768,
+        "prompt": "Use $harmonyos-ui-best to design and optimize a 健康数据 App.\n\n目标设备：手机、折叠屏、平板\n输出重点：完整 UI 优化方案\n主题要求：同时设计亮色和深色模式\n\n请给出：\n1. App 目标、入口页面、导航模型和页面空间模型；\n2. 首屏层级、内容锚点、组件结构和完整状态；\n3. HarmonyOS Symbol / 官方图标库 / 自有图标的匹配表；\n4. 亮色与深色模式的语义 token、材质和状态规则；\n5. 手机、折叠屏、平板和宽屏窗口的布局切换规则；\n6. ArkUI / DevEco Studio 实现要点与验证清单。\n\n不要复制华为品牌资产、官方 App 图标、完整截图布局或营销素材，只吸收可迁移的 UI 原则。",
+        "h1": "把 AI 变成更懂鸿蒙原生 UI 的设计搭子"
+      }
+    },
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 900,
+      "path": "D:\\harmony UI SKiLL\\harmonyos-ui-best\\.omo\\evidence\\site\\desktop.png",
+      "metrics": {
+        "title": "HarmonyOS UI Best",
+        "lang": "zh-CN",
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "prompt": "Use $harmonyos-ui-best to design and optimize a 健康数据 App.\n\n目标设备：手机、折叠屏、平板\n输出重点：完整 UI 优化方案\n主题要求：同时设计亮色和深色模式\n\n请给出：\n1. App 目标、入口页面、导航模型和页面空间模型；\n2. 首屏层级、内容锚点、组件结构和完整状态；\n3. HarmonyOS Symbol / 官方图标库 / 自有图标的匹配表；\n4. 亮色与深色模式的语义 token、材质和状态规则；\n5. 手机、折叠屏、平板和宽屏窗口的布局切换规则；\n6. ArkUI / DevEco Studio 实现要点与验证清单。\n\n不要复制华为品牌资产、官方 App 图标、完整截图布局或营销素材，只吸收可迁移的 UI 原则。",
+        "h1": "把 AI 变成更懂鸿蒙原生 UI 的设计搭子"
+      }
+    }
+  ],
+  "darkMetrics": {
+    "color": "rgb(236, 247, 251)",
+    "header": "rgba(11, 25, 35, 0.76)",
+    "overflow": false
+  },
+  "generatedAt": "2026-08-01T16:27:48.485Z"
+}

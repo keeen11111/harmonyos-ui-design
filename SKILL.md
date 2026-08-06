@@ -1,6 +1,6 @@
 ---
 name: harmonyos-ui-best
-description: Master-level design, redesign, review, or implementation of polished native HarmonyOS App interfaces inside DevEco Studio projects using ArkUI and Huawei visual language. Use for HarmonyOS App UI/UX, .ets pages/components, resources, screenshot-to-App work, UI aesthetic review, native-app styling, default Huawei native UI style, ArkUI component selection, ArkUI Kit, Window Kit, Graphics Kit, AI Kit, Canvas, custom drawing, animation, Immersive Light/floating light, systemMaterial, uiMaterial.ImmersiveMaterial, adaptive page switching, multi-device behavior, default floating-light navigation, automatic icon matching from HarmonyOS Symbol or Huawei official icon sources, dark-mode adaptation, App-level UI optimization, lifecycle states, and requests to make an existing HarmonyOS App more refined, native, premium, or beautiful. Do not use it for generic web UI unless the user explicitly asks for a HarmonyOS-style web mockup.
+description: Design, redesign, review, or implement native HarmonyOS App interfaces in DevEco Studio projects with ArkUI. Use for HarmonyOS UI/UX, ArkTS `.ets` pages and components, screenshot reconstruction, adaptive multi-device layouts, dark mode, native navigation, system material, icon selection, or making an existing HarmonyOS App more polished and usable. Do not use for generic web UI unless the user explicitly requests a HarmonyOS-style web mockup.
 ---
 
 # HarmonyOS UI Best
@@ -13,9 +13,9 @@ Apply the Huawei native visual profile whenever the caller does not specify a st
 
 Preserve an existing project's established design system and honor an explicit user style request. When neither exists, this profile is mandatory for designs, redesigns, reviews, and ArkUI implementations. Explain the chosen visual decisions in the result but do not require the caller to describe them first.
 
-## Built-in default: floating-light navigation
+## Built-in default: navigation material
 
-Treat the Floating Light Kit policy as built into this Skill, not as a separate Skill the caller must invoke. For every native App navigation surface, automatically select floating `uiMaterial.ImmersiveMaterial` when the target SDK supports it and the surface overlays meaningful content: use `ULTRA_THIN` for top/back/title bars, `THIN` for bottom navigation, and a stronger level over variable content. Apply an opaque, stable fallback for unsupported SDKs or when contrast, density, performance, or reachability makes floating material unsuitable. Do not ask the caller to opt in; report the chosen treatment and fallback in the result.
+Treat floating light as a navigation policy, not a decorative default. Use floating `uiMaterial.ImmersiveMaterial` only when all four conditions hold: the target SDK is confirmed to support it, navigation overlays meaningful background content, foreground contrast remains stable, and performance/reachability are acceptable. Use `ULTRA_THIN` for top/back/title bars and `THIN` for bottom navigation. Otherwise use an opaque, stable native surface and state the reason briefly. Do not ask the caller to opt in.
 
 ## App boundary
 
@@ -31,24 +31,13 @@ Treat the Floating Light Kit policy as built into this Skill, not as a separate 
 2. Identify the page archetype: media, weather, map, gallery, dashboard, list/detail, form, settings, editor, commerce, or conversation.
 3. Identify the requested output: App information architecture, visual direction, wireframe/specification, ArkUI implementation, screenshot reconstruction, redesign, or review.
 4. If the user asks for a style direction or examples, select one primary style case and at most one secondary style case before choosing colors or materials. Otherwise, apply the built-in Huawei native visual profile without requesting style input.
-5. Read only the references required for the task:
-   - Read [immersive-light.md](references/immersive-light.md) for glass, translucency, full-bleed content, floating controls, sheets, dialogs, media, map, weather, or gallery work.
-   - Read [floating-light-kit.md](references/floating-light-kit.md) for every top-level navigation, bottom navigation, back/title bar, side navigation, floating toolbar, Immersive Light, `systemMaterial`, `uiMaterial.ImmersiveMaterial`, translucent navigation, or material-backed sheet/dialog. Apply its automatic navigation policy by default.
-   - Read [native-app-patterns.md](references/native-app-patterns.md) when choosing visual hierarchy or benchmarking Huawei system and first-party apps.
-   - Read [first-party-tablet-patterns.md](references/first-party-tablet-patterns.md) when the user provides Huawei/HarmonyOS screenshots, asks to learn from built-in apps, or needs a tablet/wide-window home, dashboard, media, map, commerce, notes, health, or utility layout.
-   - Read [style-cases.md](references/style-cases.md) when the user wants to choose a visual style, compare examples, or reference different App categories.
-   - Read [foundations-and-review.md](references/foundations-and-review.md) for every new page, redesign, or UI review.
-   - Read [harmonyos-design-language.md](references/harmonyos-design-language.md) when establishing visual direction, translating a brief into HarmonyOS style, designing multi-device input behavior, choosing typography or color emphasis, or reviewing whether a page feels spatial but restrained.
-   - Read [adaptive-switching.md](references/adaptive-switching.md) when phone, foldable, tablet, landscape, split-screen, freeform window, bottom-tab-to-side-nav, stack-to-list-detail, or breakpoint switching is in scope.
-   - Read [official-icon-library.md](references/official-icon-library.md) when selecting, implementing, auditing, or replacing icons; when the user asks for Huawei official icons, HarmonyOS Symbol, system icons, toolbar icons, tab icons, status icons, or app/service iconography.
-   - Read [icon-auto-matching.md](references/icon-auto-matching.md) when designing a new App, analyzing an existing App's features, generating a navigation model, building a toolbar/action system, or when icons should be paired automatically from App purpose, page archetype, commands, states, and data types.
-   - Read [dark-mode-adaptation.md](references/dark-mode-adaptation.md) when designing, implementing, or reviewing dark mode, deep color, night use, semantic color tokens, material readability, dark charts/maps/media, or theme switching.
-   - Read [ui-optimization-playbook.md](references/ui-optimization-playbook.md) when optimizing an existing App UI, improving visual quality, reducing AI-generated design smell, converting a rough page into a production-native HarmonyOS surface, or when GitHub/UI Skill benchmarking is requested.
-   - Read [github-ui-skill-patterns.md](references/github-ui-skill-patterns.md) when extending this Skill from public GitHub UI/design Skill methods or when source attribution for reused Skill patterns is needed.
-   - Read [mainstream-benchmarking.md](references/mainstream-benchmarking.md) when comparing popular apps or extending the reference corpus.
-   - Read [official-sources.md](references/official-sources.md) when citations, source freshness, screenshots, or implementation documentation are needed.
-   - Read [devEco-ui-optimization.md](references/devEco-ui-optimization.md) when implementing or reviewing UI inside a DevEco Studio project, especially for responsive layout, safe areas, material pitfalls, dark mode, animation, rendering performance, or ArkUI Inspector verification.
-   - Read [arkui-components-and-kits.md](references/arkui-components-and-kits.md) when selecting ArkUI components, designing a component tree, implementing navigation/list/grid/form/media/canvas UI, using animation or custom drawing, or deciding whether ArkUI Kit, Window Kit, Graphics Kit, or AI Kit is relevant.
+5. Read [foundations-and-review.md](references/foundations-and-review.md) for every new page, redesign, or UI review. Add only the task-specific references below:
+   - **Material or full-bleed content**: [floating-light-kit.md](references/floating-light-kit.md) and, when needed, [immersive-light.md](references/immersive-light.md).
+   - **ArkUI implementation or API accuracy**: [arkui-components-and-kits.md](references/arkui-components-and-kits.md), [devEco-ui-optimization.md](references/devEco-ui-optimization.md), and [official-sources.md](references/official-sources.md).
+   - **Responsive or wide-device work**: [adaptive-switching.md](references/adaptive-switching.md); use [first-party-tablet-patterns.md](references/first-party-tablet-patterns.md) only for screenshot or first-party pattern analysis.
+   - **Icon system work**: [icon-auto-matching.md](references/icon-auto-matching.md) and [official-icon-library.md](references/official-icon-library.md).
+   - **Dark mode**: [dark-mode-adaptation.md](references/dark-mode-adaptation.md).
+   - **Visual direction or benchmarking**: [harmonyos-design-language.md](references/harmonyos-design-language.md), [native-app-patterns.md](references/native-app-patterns.md), [style-cases.md](references/style-cases.md), [ui-optimization-playbook.md](references/ui-optimization-playbook.md), [mainstream-benchmarking.md](references/mainstream-benchmarking.md), or [github-ui-skill-patterns.md](references/github-ui-skill-patterns.md), as applicable.
 
 ## Design workflow
 
@@ -129,19 +118,14 @@ Choose the smallest mode that satisfies the request and label it explicitly:
 
 ## Output contract
 
-For a native HarmonyOS App request, provide:
+Label the selected deliverable mode and provide its minimum content. Add sections only when they affect the request.
 
-1. App purpose, entry point, navigation model, and selected spatial model.
-2. Screen/page anatomy and hierarchy.
-3. Component and state inventory, including system back, loading, error, permission, and background-return behavior when relevant.
-4. Material map with explicit surfaces and thickness choices.
-5. Huawei native visual-profile decision: selected spatial model, hierarchy, system component/icon choices, semantic color and typography posture, motion, adaptive behavior, and any explicit user/project override.
-6. Navigation-material decision: automatically selected floating-light treatment for top/bottom/toolbar navigation, `ImmersiveStyle`, `systemMaterial` placement, background transparency, fallback, and verification risks. State why opaque navigation is used if the automatic policy is downgraded.
-7. Color, typography, spacing, radius, icon-system, and motion decisions, including a semantic icon matching table and which icons use HarmonyOS Symbol, official icon-library assets, or project-owned custom icons.
-8. Phone, foldable, tablet, landscape, dark mode, font-scale behavior, theme-token behavior, and breakpoint/page-switching rules as applicable.
-9. ArkUI implementation notes or `.ets` code when requested, including SDK assumptions and project integration points.
-10. Component-to-Kit rationale for any non-trivial page: the selected native components, any Kit used, why it is needed, and the fallback when the target SDK cannot provide it.
-11. Verification findings, tested interaction path, and remaining assumptions.
+- **App design specification**: App purpose, navigation model, page anatomy, component/state inventory, visual tokens, and relevant adaptive rules.
+- **ArkUI page implementation**: Changed `.ets` pages/components and resources, SDK assumptions, project integration notes, tested interaction path, and remaining assumptions. Include component-to-Kit rationale only for a non-trivial Kit choice.
+- **App redesign**: Current defects, preserved behavior/data contracts, changes made, and before/after verification.
+- **UI review**: Objective defects first—clipping, contrast, safe areas, navigation/back behavior, missing states, and unsupported APIs—then prioritized recommendations.
+
+When relevant, append a concise material decision (surface, thickness or opaque fallback, and reason), icon matching table, dark-mode tokens, or breakpoint rules. Do not add these sections to a request that does not involve them.
 
 ## Guardrails
 
